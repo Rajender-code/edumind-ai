@@ -1,0 +1,81 @@
+
+.ai-tutor-message {
+  line-height: 1.7;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.ai-tutor-message h1,
+.ai-tutor-message h2,
+.ai-tutor-message h3,
+.ai-tutor-message h4 {
+  margin-top: 1.2rem;
+  margin-bottom: 0.7rem;
+  font-weight: 700;
+}
+
+.ai-tutor-message p {
+  margin-bottom: 0.8rem;
+}
+
+.ai-tutor-message ul,
+.ai-tutor-message ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.ai-tutor-message pre {
+  background: #1e293b;
+  color: #f8fafc;
+  padding: 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+
+.ai-tutor-message pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  white-space: pre;
+}
+
+.ai-tutor-message :not(pre) > code {
+  background: #e9ecef;
+  color: #c7254e;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.ai-tutor-message blockquote {
+  border-left: 4px solid #0d6efd;
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  background: #f1f5f9;
+}
+
+.ai-tutor-message table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.ai-tutor-message th,
+.ai-tutor-message td {
+  border: 1px solid #dee2e6;
+  padding: 0.6rem;
+  text-align: left;
+}
+
+.ai-tutor-message th {
+  background: #e9ecef;
+}
+
+.ai-tutor-message hr {
+  margin: 1.2rem 0;
+}
+
+.ai-tutor-message a {
+  overflow-wrap: anywhere;
+}

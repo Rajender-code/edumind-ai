@@ -1,0 +1,155 @@
+
+
+
+/* Main RAG answer container */
+.rag-answer {
+  color: #263445;
+  background: #ffffff;
+  text-align: left;
+  line-height: 1.8;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Headings */
+.rag-answer h1,
+.rag-answer h2,
+.rag-answer h3,
+.rag-answer h4 {
+  color: #243b53;
+  text-align: left;
+  font-weight: 700;
+  margin-top: 24px;
+  margin-bottom: 14px;
+}
+
+.rag-answer h1 {
+  font-size: 27px;
+}
+
+.rag-answer h2 {
+  font-size: 23px;
+}
+
+.rag-answer h3 {
+  font-size: 19px;
+}
+
+/* Paragraphs */
+.rag-answer p {
+  color: #374151;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+/* Lists */
+.rag-answer ul,
+.rag-answer ol {
+  padding-left: 26px;
+  margin-bottom: 18px;
+}
+
+.rag-answer li {
+  color: #374151;
+  margin-bottom: 9px;
+  padding-left: 4px;
+}
+
+/* Inline code */
+.rag-answer :not(pre) > code {
+  background: #edf2f7;
+  color: #334e68;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* Code blocks */
+.rag-answer pre {
+  background: #f3f6fa;
+  color: #263445;
+  border: 1px solid #dce4ed;
+  border-radius: 9px;
+  padding: 18px;
+  margin: 18px 0;
+  overflow-x: auto;
+  text-align: left;
+  line-height: 1.6;
+}
+
+/* Code inside code blocks */
+.rag-answer pre code {
+  background: transparent;
+  color: #263445;
+  padding: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: pre;
+}
+
+/* Blockquotes */
+.rag-answer blockquote {
+  border-left: 4px solid #94a3b8;
+  padding: 10px 16px;
+  margin: 18px 0;
+  background: #f8fafc;
+  color: #475569;
+}
+
+/* Horizontal separators */
+.rag-answer hr {
+  border: 0;
+  border-top: 1px solid #dce4ed;
+  margin: 24px 0;
+}
+
+/* Tables */
+.rag-answer table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+.rag-answer th,
+.rag-answer td {
+  border: 1px solid #dce4ed;
+  padding: 10px;
+  text-align: left;
+}
+
+.rag-answer th {
+  background: #f1f5f9;
+  color: #243b53;
+}
+
+.rag-answer strong {
+  color: #243b53;
+  font-weight: 700;
+}
+
+/* Source references */
+.rag-answer a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  .rag-answer {
+    font-size: 15px;
+  }
+
+  .rag-answer h1 {
+    font-size: 23px;
+  }
+
+  .rag-answer h2 {
+    font-size: 20px;
+  }
+
+  .rag-answer pre {
+    padding: 12px;
+  }
+}

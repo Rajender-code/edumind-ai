@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+
+/* Professional Course Cards */
+
+.course-card {
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+
+
+/* ==================================
+   RESPONSIVE MAIN LAYOUT
+================================== */
+
+.app-layout {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* Desktop Sidebar */
+
+.desktop-sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+}
+
+.desktop-sidebar .nav-link {
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.desktop-sidebar .nav-link:hover,
+.desktop-sidebar .nav-link.active {
+    background-color: #343a40;
+}
+
+/* Main Content */
+
+.main-content {
+    min-width: 0;
+    width: 100%;
+}
+
+.desktop-header {
+    min-height: 65px;
+}
+
+/* Mobile Header */
+
+.mobile-header {
+    width: 100%;
+}
+
+.mobile-navigation .nav-link {
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.mobile-navigation .nav-link:hover {
+    background-color: #343a40;
+}
+
+.mobile-page-header {
+    min-height: 60px;
+}
+
+/* Responsive Page Content */
+
+.responsive-page-content {
+    max-width: 100%;
+}
+
+/* Tablet Screens */
+
+@media (max-width: 991.98px) {
+    .responsive-page-content {
+        padding: 20px !important;
+    }
+}
+
+/* Mobile Screens */
+
+@media (max-width: 575.98px) {
+    .responsive-page-content {
+        padding: 14px !important;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
+    .card {
+        margin-bottom: 15px;
+    }
+
+    .btn {
+        max-width: 100%;
+    }
+}
