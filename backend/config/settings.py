@@ -1,4 +1,4 @@
-
+﻿
 """
 Django settings for EduMind AI project.
 """
@@ -46,6 +46,7 @@ ALLOWED_HOSTS = [
 # Production must be served through correctly configured HTTPS.
 
 if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = True
 
     SESSION_COOKIE_SECURE = True
@@ -98,6 +99,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -133,11 +135,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-
-# ==================================================
-# DATABASE
-# ==================================================
-
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
@@ -147,9 +144,11 @@ DATABASES = {
         "HOST": os.getenv("DB_HOST", "localhost"),
         "PORT": os.getenv("DB_PORT", "5432"),
         "CONN_MAX_AGE": 60,
+        "OPTIONS": {
+            "sslmode": "require"
+        } if os.getenv("DB_SSL_REQUIRE", "False").lower() == "true" else {},
     }
 }
-
 
 # ==================================================
 # PASSWORD VALIDATION
@@ -203,6 +202,15 @@ USE_TZ = True
 STATIC_URL = "/static/"
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 
 # ==================================================
@@ -299,7 +307,7 @@ SPECTACULAR_SETTINGS = {
     "TITLE": "EduMind AI API",
 
     "DESCRIPTION": """
-    EduMind AI – Intelligent Personalized Learning & Knowledge Platform.
+    EduMind AI - Intelligent Personalized Learning & Knowledge Platform.
 
     API documentation for:
     - User authentication and registration
@@ -464,3 +472,10 @@ LOGGING = {
         "level": "DEBUG" if DEBUG else "INFO",
     },
 }
+
+
+
+
+
+
+
