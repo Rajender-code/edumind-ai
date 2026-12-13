@@ -1,4 +1,5 @@
-﻿# syntax=docker/dockerfile:1
+﻿
+# syntax=docker/dockerfile:1
 
 FROM python:3.13-slim
 
@@ -18,4 +19,4 @@ COPY edumind_student_practice_model.joblib .
 
 EXPOSE 8001
 
-CMD ["uvicorn", "model_inference_api:app", "--host", "0.0.0.0", "--port", "8001"]
+CMD ["sh", "-c", "uvicorn model_inference_api:app --host 0.0.0.0 --port ${PORT:-8001}"]
